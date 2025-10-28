@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ base_url('css/output.css') }}" />
+    <link rel="stylesheet" href="{{ base_url('fonts/remixicon.css') }}" />
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, #225a4d 0%, #56a556 100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-mobile {
+            transform: translateX(-100%);
+        }
+        .sidebar-mobile.open {
+            transform: translateX(0);
+        }
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        .overlay.show {
+            display: block;
+        }
+        .hamburger {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 50;
+                width: 16rem;
+            }
+            .sidebar-mobile {
+                transform: translateX(-100%);
+            }
+            .sidebar-mobile.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                width: 100%;
+            }
+        }
+        @media (min-width: 769px) {
+            .sidebar-mobile {
+                transform: translateX(0);
+            }
+            .hamburger {
+                display: none;
+            }
+        }
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .error-input {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="overlay"></div>
+    
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+      <div
+      id="sidebar"
+      class="sidebar w-64 text-white flex flex-col sidebar-mobile"
+    >
+      <!-- Logo -->
+      <div
+        class="p-6 border-b border-white/20 flex items-center justify-between"
+      >
+        <h2 class="text-center text-2xl font-semibold flex-1">Aevum</h2>
+        <!-- Close button for mobile -->
+        <button
+          id="closeSidebarBtn"
+          class="hamburger p-2 rounded-lg hover:bg-white/10 transition-colors"
+        >
+          <i class="ri-close-line text-xl text-white"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 p-4">
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="{{ base_url('/dashboard') }}"
+              class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+            >
+              <i class="ri-dashboard-3-line mr-3"></i>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a
+              href="{{ base_url('/health-input') }}"
+              class="flex items-center px-4 py-3 rounded-lg bg-white/20 text-white"
+            >
+              <i class="ri-add-circle-line mr-3"></i>
+              Input Data Kesehatan
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{{ base_url('/recommendations') }}"
+              class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+            >
+              <i class="ri-lightbulb-line mr-3"></i>
+              Rekomendasi Diet
+            </a>
+          </li>
+          <li>
+            <a
+              href="{{ base_url('/riwayat') }}"
+              class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+            >
+              <i class="ri-file-list-3-line mr-3"></i>
+              Riwayat Rekomendasi
+            </a>
+          </li>
+          <li>
+            <a
+              href="{{ base_url('/profile') }}"
+              class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+            >
+              <i class="ri-user-3-line mr-3"></i>
+              Profil Saya
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User Info & Logout -->
+      <div class="p-4 border-t border-white/20">
+        <div class="flex items-center mb-4">
+          <div
+            class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3 overflow-hidden"
+          >
+            {% if current_user.foto %}
+            <img
+              src="{{ base_url(current_user.foto) }}"
+              alt="{{ current_user.nama_lengkap }}"
+              class="w-full h-full object-cover"
+            />
+            {% else %}
+            <i class="ri-user-3-line"></i>
+            {% endif %}
+          </div>
+          <div>
+            <p class="font-medium">{{ current_user.nama_lengkap }}</p>
+            <p class="text-sm text-white/70">@{{ current_user.username }}</p>
+          </div>
+        </div>
+        <a
+          href="{{ base_url('/auth/logout') }}"
+          class="flex items-center px-4 py-2 rounded-lg hover:bg-red-500/20 text-white/80 hover:text-white transition-colors"
+        >
+          <i class="ri-logout-box-line mr-3"></i>
+          Logout
+        </a>
+      </div>
+    </div>
+        <!-- Main Content -->
+        <div class="main-content flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <!-- Hamburger Menu -->
+                        <button id="hamburgerBtn" class="hamburger p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="ri-menu-line text-2xl text-gray-600"></i>
+                        </button>
+
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">{{ page_title }}</h1>
+                            <nav class="flex space-x-2 text-sm text-gray-500 mt-1">
+                                {% for item in breadcrumb %} 
+                                    {% if item.active %}
+                                        <span class="text-gray-900 font-medium">{{ item.name }}</span>
+                                    {% else %}
+                                        <a href="{{ item.url }}" class="hover:text-gray-700">{{ item.name }}</a>
+                                        <span class="text-gray-400">/</span>
+                                    {% endif %} 
+                                {% endfor %}
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm text-gray-500">Selamat datang,</p>
+                            <p class="font-medium text-gray-900">{{ current_user.nama_lengkap }}</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+                            {% if current_user.foto %}
+                            <img
+                              src="{{ base_url(current_user.foto) }}"
+                              alt="{{ current_user.nama_lengkap }}"
+                              class="w-full h-full object-cover"
+                            />
+                            {% else %}
+                            <i class="ri-user-3-line text-gray-600"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <!-- Floating Alert Success -->
+                <div id="successAlert" class="fixed top-20 right-4 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+                    <div class="bg-white rounded-lg shadow-2xl border-l-4 border-green-500 p-4 min-w-80 max-w-md">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="ri-checkbox-circle-fill text-green-500 text-2xl"></i>
+                            </div>
+                            <div class="ml-3 flex-1">
+                                <p class="text-sm font-semibold text-gray-900">Berhasil!</p>
+                                <p id="successText" class="text-sm text-gray-600 mt-1"></p>
+                            </div>
+                            <button onclick="closeSuccessAlert()" class="ml-4 text-gray-400 hover:text-gray-600">
+                                <i class="ri-close-line text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Alert Error -->
+                <div id="errorAlert" class="fixed top-20 right-4 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+                    <div class="bg-white rounded-lg shadow-2xl border-l-4 border-red-500 p-4 min-w-80 max-w-md">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="ri-error-warning-fill text-red-500 text-2xl"></i>
+                            </div>
+                            <div class="ml-3 flex-1">
+                                <p class="text-sm font-semibold text-gray-900">Terjadi Kesalahan!</p>
+                                <p id="errorText" class="text-sm text-gray-600 mt-1"></p>
+                            </div>
+                            <button onclick="closeErrorAlert()" class="ml-4 text-gray-400 hover:text-gray-600">
+                                <i class="ri-close-line text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Input Data Kesehatan -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">Input Data Kesehatan</h2>
+                            <p class="text-gray-600">Masukkan data kesehatan Anda untuk mendapatkan rekomendasi diet yang tepat.</p>
+                        </div>
+
+                        <form id="healthInputForm" class="space-y-6">
+                            <!-- Data Dasar -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="usia" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Usia <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="usia" name="usia" min="1" max="150" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan usia Anda"
+                                           value="{{ latest_health_data.usia ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+
+                                <div>
+                                    <label for="jenis_kelamin" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Jenis Kelamin <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="jenis_kelamin" name="jenis_kelamin" required
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                        <option value="">Pilih jenis kelamin</option>
+                                        <option value="L" {{ latest_health_data.jenis_kelamin == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                                        <option value="P" {{ latest_health_data.jenis_kelamin == 'P' ? 'selected' : '' }}>Perempuan</option>
+                                    </select>
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Data Fisik -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="berat_badan" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Berat Badan (kg) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="berat_badan" name="berat_badan" step="0.1" min="0" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan berat badan"
+                                           value="{{ latest_health_data.berat_badan ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+
+                                <div>
+                                    <label for="tinggi_badan" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Tinggi Badan (cm) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="tinggi_badan" name="tinggi_badan" step="0.1" min="0" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan tinggi badan"
+                                           value="{{ latest_health_data.tinggi_badan ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Data Medis -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label for="kadar_gula_darah" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Kadar Gula Darah (mg/dL) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="kadar_gula_darah" name="kadar_gula_darah" min="0" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan kadar gula darah"
+                                           value="{{ latest_health_data.kadar_gula_darah ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+
+                                <div>
+                                    <label for="td_sistolik" class="block text-sm font-medium text-gray-700 mb-2">
+                                        TD Sistolik (mmHg) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="td_sistolik" name="td_sistolik" min="0" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan TD sistolik"
+                                           value="{{ latest_health_data.td_sistolik ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+
+                                <div>
+                                    <label for="td_diastolik" class="block text-sm font-medium text-gray-700 mb-2">
+                                        TD Diastolik (mmHg) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="td_diastolik" name="td_diastolik" min="0" required
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                           placeholder="Masukkan TD diastolik"
+                                           value="{{ latest_health_data.td_diastolik ?? '' }}">
+                                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Data Tambahan -->
+                            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                                    <i class="ri-information-line text-blue-600 mr-2"></i>
+                                    Data Tambahan
+                                </h3>
+                                
+                                <div class="space-y-6">
+                                    <!-- Kegiatan Harian -->
+                                    <div>
+                                        <label for="kegiatan_harian" class="block text-sm font-medium text-gray-700 mb-2">
+                                            Kegiatan Harian <span class="text-red-500">*</span>
+                                        </label>
+                                        <select id="kegiatan_harian" name="kegiatan_harian" required
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                            <option value="">Pilih tingkat aktivitas</option>
+                                            <option value="rendah" {{ latest_health_data.kegiatan_harian == 'rendah' ? 'selected' : '' }}>Rendah (Sedentary) - Duduk di depan komputer 8 jam, sedikit gerak</option>
+                                            <option value="sedang" {{ latest_health_data.kegiatan_harian == 'sedang' ? 'selected' : '' }}>Sedang (Moderate) - Jalan kaki, mengajar, pekerjaan lapangan ringan</option>
+                                            <option value="tinggi" {{ latest_health_data.kegiatan_harian == 'tinggi' ? 'selected' : '' }}>Tinggi (Aktif) - Aktivitas fisik berat, sering olahraga</option>
+                                        </select>
+                                        <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                    </div>
+
+                                    <!-- Alergi -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-3">
+                                            Alergi <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="seafood" class="mr-2">
+                                                <span class="text-sm">Seafood (Udang, Cumi, Kepiting)</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="telur" class="mr-2">
+                                                <span class="text-sm">Telur</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="susu" class="mr-2">
+                                                <span class="text-sm">Susu Sapi/Laktosa</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="kacang" class="mr-2">
+                                                <span class="text-sm">Kacang Tanah</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="gluten" class="mr-2">
+                                                <span class="text-sm">Gluten (Roti, Mie)</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="alergi[]" value="none" class="mr-2" checked>
+                                                <span class="text-sm">Tidak Ada Alergi</span>
+                                            </label>
+                                        </div>
+                                        <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                    </div>
+
+                                    <!-- Riwayat Penyakit -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-3">
+                                            Riwayat Penyakit <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="kolesterol" class="mr-2">
+                                                <span class="text-sm">Kolesterol Tinggi</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="asam_urat" class="mr-2">
+                                                <span class="text-sm">Asam Urat</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="maag" class="mr-2">
+                                                <span class="text-sm">Maag/Asam Lambung</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="anemia" class="mr-2">
+                                                <span class="text-sm">Anemia</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="ginjal" class="mr-2">
+                                                <span class="text-sm">Ginjal Ringan</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="diabetes_turunan" class="mr-2">
+                                                <span class="text-sm">Diabetes Turunan</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="hipertensi_turunan" class="mr-2">
+                                                <span class="text-sm">Hipertensi Turunan</span>
+                                            </label>
+                                            <label class="flex items-center p-3 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                                <input type="checkbox" name="riwayat_penyakit[]" value="none" class="mr-2" checked>
+                                                <span class="text-sm">Tidak Ada Riwayat</span>
+                                            </label>
+                                        </div>
+                                        <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="flex justify-end space-x-4">
+                                <button type="button" id="resetForm" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <i class="ri-refresh-line mr-2"></i>Reset
+                                </button>
+                                <button type="submit" id="submitBtn" class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <i class="ri-save-line mr-2"></i>Simpan Data
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Data Terbaru (jika ada) -->
+                    {% if latest_health_data %}
+                    <div class="card bg-blue-50 border border-blue-200 rounded-xl p-6 mt-6">
+                        <div class="flex items-center mb-4">
+                            <i class="ri-information-line text-blue-600 text-xl mr-3"></i>
+                            <h3 class="text-lg font-semibold text-blue-900">Data Kesehatan Terbaru</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <span class="text-blue-700 font-medium">Tanggal Input:</span>
+                                <p class="text-blue-900">{{ latest_health_data.tanggal_input|date('d/m/Y H:i') }}</p>
+                            </div>
+                            <div>
+                                <span class="text-blue-700 font-medium">BMI:</span>
+                                <p class="text-blue-900">{{ latest_health_data.bmi ?? 'N/A' }}</p>
+                            </div>
+                            <div>
+                                <span class="text-blue-700 font-medium">Kategori BMI:</span>
+                                <p class="text-blue-900">{{ latest_health_data.bmi_category ?? 'N/A' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // All JavaScript in one DOMContentLoaded event listener
+        document.addEventListener("DOMContentLoaded", function () {
+            console.log("DOM Content Loaded - Initializing all components");
+            
+            // Mobile sidebar elements
+            const hamburgerBtn = document.getElementById("hamburgerBtn");
+            const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+            const sidebar = document.getElementById("sidebar");
+            const mobileOverlay = document.getElementById("mobileOverlay");
+            const isMobile = window.innerWidth <= 768;
+
+            // Form elements
+            const form = document.getElementById("healthInputForm");
+            const submitBtn = document.getElementById("submitBtn");
+            const resetBtn = document.getElementById("resetForm");
+            const successAlert = document.getElementById("successAlert");
+            const errorAlert = document.getElementById("errorAlert");
+            const successText = document.getElementById("successText");
+            const errorText = document.getElementById("errorText");
+
+            // Debug: Check if all elements exist
+            console.log("All elements:", { 
+                hamburgerBtn, closeSidebarBtn, sidebar, mobileOverlay,
+                form, submitBtn, resetBtn, successAlert, errorAlert 
+            });
+
+            // Mobile sidebar functions
+            function toggleSidebar() {
+                sidebar.classList.toggle("open");
+                mobileOverlay.classList.toggle("show");
+                document.body.style.overflow = sidebar.classList.contains("open") ? "hidden" : "auto";
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove("open");
+                mobileOverlay.classList.remove("show");
+                document.body.style.overflow = "auto";
+            }
+
+            // Form utility functions
+            function showSuccess(message) {
+                if (successText && successAlert) {
+                    successText.textContent = message;
+                    successAlert.classList.remove("translate-x-full");
+                    errorAlert.classList.add("translate-x-full");
+                    setTimeout(() => {
+                        closeSuccessAlert();
+                    }, 4000);
+                }
+            }
+
+            function showError(message) {
+                if (errorText && errorAlert) {
+                    errorText.textContent = message;
+                    errorAlert.classList.remove("translate-x-full");
+                    successAlert.classList.add("translate-x-full");
+                    setTimeout(() => {
+                        closeErrorAlert();
+                    }, 4000);
+                }
+            }
+
+            function closeSuccessAlert() {
+                if (successAlert) {
+                    successAlert.classList.add("translate-x-full");
+                }
+            }
+
+            function closeErrorAlert() {
+                if (errorAlert) {
+                    errorAlert.classList.add("translate-x-full");
+                }
+            }
+
+            function clearErrors() {
+                const errorInputs = document.querySelectorAll(".error-input");
+                errorInputs.forEach(input => {
+                    input.classList.remove("error-input");
+                });
+
+                const errorMessages = document.querySelectorAll(".error-message");
+                errorMessages.forEach(msg => {
+                    msg.classList.add("hidden");
+                    msg.textContent = "";
+                });
+            }
+
+            function showFieldErrors(errors) {
+                clearErrors();
+                
+                Object.keys(errors).forEach(field => {
+                    const input = document.querySelector(`[name="${field}"]`);
+                    const errorDiv = input?.parentNode.querySelector(".error-message");
+                    
+                    if (input && errorDiv) {
+                        input.classList.add("error-input");
+                        errorDiv.textContent = errors[field];
+                        errorDiv.classList.remove("hidden");
+                    }
+                });
+            }
+
+            // Enhanced reset function - clears all values including defaults
+            function resetForm() {
+                console.log("Reset button clicked!");
+                
+                if (form) {
+                    console.log("Resetting form...");
+                    
+                    // Get all form inputs
+                    const inputs = form.querySelectorAll('input, select, textarea');
+                    
+                    // Clear each input individually
+                    inputs.forEach(input => {
+                        if (input.type === 'checkbox' || input.type === 'radio') {
+                            input.checked = false;
+                        } else if (input.tagName === 'SELECT') {
+                            // For select elements, set to first option (usually empty)
+                            input.selectedIndex = 0;
+                        } else {
+                            // For text inputs, clear the value
+                            input.value = '';
+                        }
+                        
+                        // Remove any error styling
+                        input.classList.remove('error-input');
+                    });
+                    
+                    // Clear all error messages
+                    clearErrors();
+                    
+                    // Hide all messages
+                    if (successAlert) {
+                        successAlert.classList.add("translate-x-full");
+                    }
+                    if (errorAlert) {
+                        errorAlert.classList.add("translate-x-full");
+                    }
+                    
+                    // Remove focus from any active element
+                    if (document.activeElement) {
+                        document.activeElement.blur();
+                    }
+                    
+                    console.log("Form reset completed successfully - all fields cleared");
+                } else {
+                    console.error("Form element not found!");
+                }
+            }
+
+            // Event Listeners Setup
+            console.log("Setting up event listeners...");
+
+            // Mobile sidebar event listeners
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener("click", toggleSidebar);
+                console.log("Hamburger button listener added");
+            }
+
+            if (closeSidebarBtn) {
+                closeSidebarBtn.addEventListener("click", closeSidebar);
+                console.log("Close sidebar button listener added");
+            }
+
+            if (mobileOverlay) {
+                mobileOverlay.addEventListener("click", closeSidebar);
+                console.log("Mobile overlay listener added");
+            }
+
+            // Close sidebar when clicking on navigation links (mobile)
+            if (sidebar) {
+                const navLinks = sidebar.querySelectorAll("a");
+                navLinks.forEach((link) => {
+                    link.addEventListener("click", () => {
+                        if (isMobile) {
+                            closeSidebar();
+                        }
+                    });
+                });
+                console.log("Navigation links listeners added");
+            }
+
+                    // Handle checkbox logic for "Tidak Ada" options
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.addEventListener('change', function() {
+                            const name = this.name;
+                            const isNoneOption = this.value === 'none';
+                            
+                            if (isNoneOption && this.checked) {
+                                // Uncheck all other checkboxes with same name
+                                document.querySelectorAll(`input[name="${name}"]:not([value="none"])`).forEach(cb => {
+                                    cb.checked = false;
+                                });
+                            } else if (isNoneOption && !this.checked) {
+                                // Do nothing if unchecking "none"
+                            } else if (this.checked) {
+                                // Uncheck "Tidak Ada" option
+                                const noneCheckbox = document.querySelector(`input[name="${name}"][value="none"]`);
+                                if (noneCheckbox) noneCheckbox.checked = false;
+                            }
+                        });
+                    });
+
+            // Form submission
+            if (form && submitBtn) {
+                        form.addEventListener("submit", async function(e) {
+                            e.preventDefault();
+                            clearErrors();
+
+                            // Convert checkbox arrays to FormData
+                            const formData = new FormData(form);
+                            const data = {};
+                            
+                            // Process all form data
+                            for (let [key, value] of formData.entries()) {
+                                if (key.endsWith('[]')) {
+                                    // Handle array values (checkboxes)
+                                    if (!data[key]) {
+                                        data[key] = [];
+                                    }
+                                    data[key].push(value);
+                                } else {
+                                    data[key] = value;
+                                }
+                            }
+                            
+                            // Remove "none" values and convert to comma-separated
+                            if (data['alergi[]']) {
+                                data.alergi = data['alergi[]'].filter(v => v !== 'none').join(',');
+                            } else {
+                                data.alergi = '';
+                            }
+                            
+                            if (data['riwayat_penyakit[]']) {
+                                data.riwayat_penyakit = data['riwayat_penyakit[]'].filter(v => v !== 'none').join(',');
+                            } else {
+                                data.riwayat_penyakit = '';
+                            }
+                            
+                            // Build new FormData for submission
+                            const submitFormData = new FormData();
+                            for (let key in data) {
+                                submitFormData.append(key.replace('[]', ''), data[key]);
+                            }
+
+                            // Disable submit button
+                            submitBtn.disabled = true;
+                            submitBtn.innerHTML = '<i class="ri-loader-4-line animate-spin mr-2"></i>Menyimpan...';
+
+                            try {
+                                const response = await fetch("{{ base_url('/health-input/save') }}", {
+                                    method: 'POST',
+                                    body: submitFormData
+                                });
+
+                        const result = await response.json();
+
+                            if (result.success) {
+                                showSuccess(result.message);
+                                
+                                // Show BMI info if available
+                                if (result.data && result.data.bmi) {
+                                    setTimeout(() => {
+                                        showSuccess(`BMI Anda: ${result.data.bmi} (${result.data.bmi_category})`);
+                                    }, 2000);
+                                }
+                                
+                                // Reset form after success
+                                setTimeout(() => {
+                                    resetForm();
+                                }, 3000);
+                            } else {
+                                if (result.errors) {
+                                    showFieldErrors(result.errors);
+                                } else {
+                                    showError(result.message);
+                                }
+                            }
+                        } catch (error) {
+                            showError("Terjadi kesalahan saat menyimpan data. Silakan coba lagi.");
+                        } finally {
+                            // Re-enable submit button
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<i class="ri-save-line mr-2"></i>Simpan Data';
+                        }
+                    });
+                    console.log("Form submission listener added");
+                }
+
+            // Reset button event listener - ENHANCED
+            if (resetBtn) {
+                console.log("Reset button found, adding event listener...");
+                resetBtn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    console.log("Reset button clicked - event triggered!");
+                    
+                    // Add visual feedback
+                    resetBtn.innerHTML = '<i class="ri-loader-4-line animate-spin mr-2"></i>Resetting...';
+                    resetBtn.disabled = true;
+                    
+                    // Reset form
+                    resetForm();
+                    
+                    // Restore button after a short delay
+                    setTimeout(() => {
+                        resetBtn.innerHTML = '<i class="ri-refresh-line mr-2"></i>Reset';
+                        resetBtn.disabled = false;
+                        
+                        // Show success message
+                        showSuccess("Form berhasil direset!");
+                    }, 500);
+                });
+                console.log("Reset button listener added successfully");
+            } else {
+                console.error("Reset button not found! Check if element exists in DOM.");
+            }
+
+            // Real-time BMI calculation
+            const beratBadanInput = document.getElementById("berat_badan");
+            const tinggiBadanInput = document.getElementById("tinggi_badan");
+            
+            function calculateBMI() {
+                const berat = parseFloat(beratBadanInput.value);
+                const tinggi = parseFloat(tinggiBadanInput.value);
+                
+                if (berat > 0 && tinggi > 0) {
+                    const bmi = (berat / Math.pow(tinggi / 100, 2)).toFixed(2);
+                    // You can add BMI display here if needed
+                }
+            }
+
+            if (beratBadanInput && tinggiBadanInput) {
+                beratBadanInput.addEventListener("input", calculateBMI);
+                tinggiBadanInput.addEventListener("input", calculateBMI);
+                console.log("BMI calculation listeners added");
+            }
+
+            // Handle window resize
+            window.addEventListener("resize", function () {
+                const newIsMobile = window.innerWidth <= 768;
+                if (!newIsMobile) {
+                    // Switching to desktop - ensure sidebar is visible
+                    if (sidebar && mobileOverlay) {
+                        sidebar.classList.remove("open");
+                        mobileOverlay.classList.remove("show");
+                        document.body.style.overflow = "auto";
+                    }
+                }
+            });
+
+            console.log("All event listeners setup completed!");
+        });
+    </script>
+</body>
+</html>

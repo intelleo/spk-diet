@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+---
+
+# 🧩 Project Context
+
+Proyek ini menggunakan **CodeIgniter 4 (CI4)** dengan arsitektur **Clean Architecture** dan **Service Layer Pattern**.  
+Template engine yang digunakan adalah **Twig**.
+
+# 🎯 Tujuan
+
+1. Memisahkan logic bisnis dari controller ke dalam service.
+2. Membuat controller hanya sebagai penghubung antara HTTP request, service, dan view.
+3. Menggunakan Twig untuk semua proses rendering tampilan.
+4. Mengikuti standar coding PSR-12 dan CI4 best practices.
+
+---
+
+## 🧱 Struktur Folder Wajib

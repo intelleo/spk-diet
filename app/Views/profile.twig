@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ base_url('css/output.css') }}" />
+    <link rel="stylesheet" href="{{ base_url('fonts/remixicon.css') }}" />
+    <style>
+      body {
+        background-color: #f8fafc;
+      }
+      .sidebar {
+        background: linear-gradient(135deg, #225a4d 0%, #56a556 100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar-mobile {
+        transform: translateX(-100%);
+      }
+      .sidebar-mobile.open {
+        transform: translateX(0);
+      }
+      .card {
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+      }
+      .overlay.show {
+        display: block;
+      }
+      .hamburger {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          z-index: 50;
+          width: 16rem;
+        }
+        .sidebar-mobile {
+          transform: translateX(-100%);
+        }
+        .sidebar-mobile.open {
+          transform: translateX(0);
+        }
+        .main-content {
+          width: 100%;
+        }
+      }
+      @media (min-width: 769px) {
+        .sidebar-mobile {
+          transform: translateX(0);
+        }
+        .hamburger {
+          display: none;
+        }
+      }
+      .profile-avatar {
+        width: 150px;
+        height: 150px;
+        border: 5px solid #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="overlay"></div>
+
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <div
+        id="sidebar"
+        class="sidebar w-64 text-white flex flex-col sidebar-mobile"
+      >
+        <!-- Logo -->
+        <div
+          class="p-6 border-b border-white/20 flex items-center justify-between"
+        >
+          <h2 class="text-center text-2xl font-semibold flex-1">Aevum</h2>
+          <!-- Close button for mobile -->
+          <button
+            id="closeSidebarBtn"
+            class="hamburger p-2 rounded-lg hover:bg-white/10 transition-colors"
+          >
+            <i class="ri-close-line text-xl text-white"></i>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="{{ base_url('/dashboard') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-dashboard-3-line mr-3"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/health-input') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-add-circle-line mr-3"></i>
+                Input Data Kesehatan
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/recommendations') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-lightbulb-line mr-3"></i>
+                Rekomendasi Diet
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/riwayat') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-file-list-3-line mr-3"></i>
+                Riwayat Rekomendasi
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/profile') }}"
+                class="flex items-center px-4 py-3 rounded-lg bg-white/20 text-white"
+              >
+                <i class="ri-user-3-line mr-3"></i>
+                Profil Saya
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- User Info & Logout -->
+        <div class="p-4 border-t border-white/20">
+          <div class="flex items-center mb-4">
+            <div
+              class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3 overflow-hidden"
+            >
+              {% if current_user.foto %}
+              <img
+                src="{{ base_url(current_user.foto) }}"
+                alt="{{ current_user.nama_lengkap }}"
+                class="w-full h-full object-cover"
+              />
+              {% else %}
+              <i class="ri-user-3-line"></i>
+              {% endif %}
+            </div>
+            <div>
+              <p class="font-medium">{{ current_user.nama_lengkap }}</p>
+              <p class="text-sm text-white/70">@{{ current_user.username }}</p>
+            </div>
+          </div>
+          <a
+            href="{{ base_url('/auth/logout') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-red-500/20 text-white/80 hover:text-white transition-colors"
+          >
+            <i class="ri-logout-box-line mr-3"></i>
+            Logout
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+              <!-- Hamburger Menu -->
+              <button
+                id="hamburgerBtn"
+                class="hamburger p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <i class="ri-menu-line text-2xl text-gray-600"></i>
+              </button>
+
+              <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                  {{ page_title }}
+                </h1>
+                <nav class="flex space-x-2 text-sm text-gray-500 mt-1">
+                  {% for item in breadcrumb %} {% if item.active %}
+                  <span class="text-gray-900 font-medium">{{ item.name }}</span>
+                  {% else %}
+                  <a href="{{ item.url }}" class="hover:text-gray-700">{{
+                    item.name
+                  }}</a>
+                  <span class="text-gray-400">/</span>
+                  {% endif %} {% endfor %}
+                </nav>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <div class="text-right hidden sm:block">
+                <p class="text-sm text-gray-500">Selamat datang,</p>
+                <p class="font-medium text-gray-900">
+                  {{ current_user.nama_lengkap }}
+                </p>
+              </div>
+              <div
+                class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden"
+              >
+                {% if current_user.foto %}
+                <img
+                  src="{{ base_url(current_user.foto) }}"
+                  alt="{{ current_user.nama_lengkap }}"
+                  class="w-full h-full object-cover"
+                />
+                {% else %}
+                <i class="ri-user-3-line text-gray-600"></i>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+          <!-- Profile Header Card -->
+          <div class="max-w-4xl mx-auto mb-6">
+            <div
+              class="card bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg p-8 text-white"
+            >
+              <div
+                class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6"
+              >
+                <!-- Avatar -->
+                <div class="relative">
+                  <div
+                    class="profile-avatar bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 w-32 h-32"
+                  >
+                    {% if current_user.foto %}
+                    <img
+                      src="{{ base_url(current_user.foto) }}"
+                      alt="{{ current_user.nama_lengkap }}"
+                      class="w-full h-full rounded-full object-cover"
+                    />
+                    {% else %}
+                    <i class="ri-user-3-line text-6xl text-white"></i>
+                    {% endif %}
+                  </div>
+                  <button
+                    onclick="document.getElementById('fotoInput').click()"
+                    class="absolute bottom-0 right-0 w-10 h-10 bg-white text-green-600 rounded-full flex items-center justify-center hover:bg-green-50 transition-colors shadow-md"
+                  >
+                    <i class="ri-camera-line"></i>
+                  </button>
+                  <input
+                    type="file"
+                    id="fotoInput"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="uploadFoto(this)"
+                  />
+                </div>
+
+                <!-- User Info -->
+                <div class="flex-1 text-center md:text-left">
+                  <h2 class="text-3xl font-bold mb-2">
+                    {{ current_user.nama_lengkap }}
+                  </h2>
+                  <p class="text-white/80 text-lg">
+                    @{{ current_user.username }}
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-white/20 rounded-full text-sm">
+                      <i class="ri-user-line mr-1"></i>Member sejak
+                      {{ current_user.created_at|date('M Y') }}
+                    </span>
+                    <span class="px-3 py-1 bg-white/20 rounded-full text-sm">
+                      <i class="ri-profile-line mr-1"></i>Pengguna Aktif
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Edit Button -->
+                <div class="mt-4 md:mt-0">
+                  <button
+                    onclick="openEditModal()"
+                    class="px-6 py-3 bg-white text-green-600 rounded-lg hover:bg-green-50 transition-colors font-medium shadow-md"
+                  >
+                    <i class="ri-edit-line mr-2"></i>Edit Profil
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Details -->
+          <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Account Information -->
+            <div class="card bg-white rounded-2xl shadow-sm p-6">
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="ri-information-line text-2xl text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Informasi Akun</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div class="py-3 border-b border-gray-100">
+                  <p class="text-sm text-gray-600 mb-1">Username</p>
+                  <p class="font-semibold text-gray-900">
+                    {{ current_user.username }}
+                  </p>
+                </div>
+                <div class="py-3 border-b border-gray-100">
+                  <p class="text-sm text-gray-600 mb-1">Nama Lengkap</p>
+                  <p class="font-semibold text-gray-900">
+                    {{ current_user.nama_lengkap }}
+                  </p>
+                </div>
+                <div class="py-3">
+                  <p class="text-sm text-gray-600 mb-1">ID User</p>
+                  <p class="font-semibold text-gray-900">
+                    #{{ current_user.id_user }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Statistics -->
+            <div class="card bg-white rounded-2xl shadow-sm p-6">
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="ri-bar-chart-line text-2xl text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Statistik</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div
+                  class="p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg"
+                >
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm text-gray-600">Total Data Kesehatan</p>
+                      <p class="text-2xl font-bold text-blue-600">
+                        {{ user_stats.total_health_data }}
+                      </p>
+                    </div>
+                    <i class="ri-heart-pulse-line text-3xl text-blue-400"></i>
+                  </div>
+                </div>
+                <div
+                  class="p-4 bg-gradient-to-r from-green-50 to-green-100 rounded-lg"
+                >
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm text-gray-600">Rekomendasi Diet</p>
+                      <p class="text-2xl font-bold text-green-600">
+                        {{ user_stats.total_recommendations }}
+                      </p>
+                    </div>
+                    <i class="ri-lightbulb-line text-3xl text-green-400"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card bg-white rounded-2xl shadow-sm p-6 md:col-span-2">
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="ri-shield-check-line text-2xl text-red-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Keamanan</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div
+                  class="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
+                >
+                  <div>
+                    <p class="font-medium text-gray-900">Password</p>
+                    <p class="text-sm text-gray-600">
+                      klik ubah password untuk mengubah password akun Anda
+                    </p>
+                  </div>
+                  <button
+                    onclick="openPasswordModal()"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  >
+                    <i class="ri-lock-password-line mr-2"></i>Ubah Password
+                  </button>
+                </div>
+
+                {#
+                <div
+                  class="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
+                >
+                  <div>
+                    <p class="font-medium text-gray-900">Email</p>
+                    <p class="text-sm text-gray-600">Belum terhubung</p>
+                  </div>
+                  <button
+                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors disabled"
+                    disabled
+                  >
+                    <i class="ri-mail-line mr-2"></i>Tidak Tersedia
+                  </button>
+                </div>
+                #}
+              </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card bg-white rounded-2xl shadow-sm p-6 md:col-span-2">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                  <div
+                    class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <i class="ri-history-line text-2xl text-purple-600"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-gray-900">
+                    Aktivitas Terakhir
+                  </h3>
+                </div>
+                <button
+                  class="text-sm text-blue-600 hover:text-blue-700 transition-colors"
+                >
+                  Lihat Semua <i class="ri-arrow-right-line ml-1"></i>
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <div
+                  class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+                >
+                  <div
+                    class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center"
+                  >
+                    <i class="ri-user-heart-line text-green-600"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-900">
+                      Terakhir Login
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      {{ "now"|date('d M Y, H:i') }}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+                >
+                  <div
+                    class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center"
+                  >
+                    <i class="ri-checkbox-circle-line text-blue-600"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-900">Akun Dibuat</p>
+                    <p class="text-xs text-gray-500">
+                      {{ current_user.created_at|date('d M Y, H:i') }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div
+      id="editModal"
+      class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-gray-900">Edit Profil</h3>
+            <button
+              onclick="closeEditModal()"
+              class="w-8 h-8 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center"
+            >
+              <i class="ri-close-line text-gray-600"></i>
+            </button>
+          </div>
+
+          <form id="profileForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                name="nama_lengkap"
+                value="{{ current_user.nama_lengkap }}"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Username</label
+              >
+              <input
+                type="text"
+                name="username"
+                value="{{ current_user.username }}"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-100"
+                disabled
+              />
+              <p class="text-xs text-gray-500 mt-1">
+                Username tidak dapat diubah
+              </p>
+            </div>
+
+            <div class="flex space-x-3 pt-4">
+              <button
+                type="button"
+                onclick="closeEditModal()"
+                class="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              >
+                Simpan Perubahan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div
+      id="passwordModal"
+      class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    >
+      <div class="bg-white rounded-2xl shadow-xl max-w-md w-full">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-gray-900">Ubah Password</h3>
+            <button
+              onclick="closePasswordModal()"
+              class="w-8 h-8 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center"
+            >
+              <i class="ri-close-line text-gray-600"></i>
+            </button>
+          </div>
+
+          <form id="passwordForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Password Lama</label
+              >
+              <input
+                type="password"
+                name="old_password"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Password Baru</label
+              >
+              <input
+                type="password"
+                name="new_password"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+                minlength="6"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Konfirmasi Password</label
+              >
+              <input
+                type="password"
+                name="confirm_password"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+                minlength="6"
+              />
+            </div>
+
+            <div class="flex space-x-3 pt-4">
+              <button
+                type="button"
+                onclick="closePasswordModal()"
+                class="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              >
+                Ubah Password
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile sidebar toggle
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const sidebar = document.getElementById("sidebar");
+      const mobileOverlay = document.getElementById("mobileOverlay");
+
+      function openSidebar() {
+        sidebar.classList.add("open");
+        mobileOverlay.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        mobileOverlay.classList.remove("show");
+      }
+
+      hamburgerBtn.addEventListener("click", openSidebar);
+      closeSidebarBtn.addEventListener("click", closeSidebar);
+      mobileOverlay.addEventListener("click", closeSidebar);
+
+      // Edit Profile Modal
+      function openEditModal() {
+        document.getElementById("editModal").classList.remove("hidden");
+      }
+
+      function closeEditModal() {
+        document.getElementById("editModal").classList.add("hidden");
+      }
+
+      // Password Modal
+      function openPasswordModal() {
+        document.getElementById("passwordModal").classList.remove("hidden");
+      }
+
+      function closePasswordModal() {
+        document.getElementById("passwordModal").classList.add("hidden");
+      }
+
+      // Profile Form Submit
+      document
+        .getElementById("profileForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const data = {
+            nama_lengkap: formData.get("nama_lengkap"),
+          };
+
+          console.log("Sending data:", data);
+
+          fetch('{{ base_url("/profile/update") }}', {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          })
+            .then((response) => {
+              console.log("Response status:", response.status);
+              return response.json();
+            })
+            .then((result) => {
+              console.log("Result:", result);
+              if (result.success) {
+                alert(result.message);
+                closeEditModal();
+                // Reload halaman setelah 500ms
+                setTimeout(() => {
+                  window.location.reload();
+                }, 500);
+              } else {
+                alert(result.message);
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert(
+                "Terjadi kesalahan saat memperbarui profil: " + error.message
+              );
+            });
+        });
+
+      // Upload Foto Function
+      function uploadFoto(input) {
+        if (input.files && input.files[0]) {
+          const file = input.files[0];
+
+          // Validasi ukuran file (max 2MB)
+          if (file.size > 2048000) {
+            alert("Ukuran file maksimal 2MB");
+            input.value = "";
+            return;
+          }
+
+          // Validasi tipe file
+          if (!file.type.match("image.*")) {
+            alert("File harus berupa gambar");
+            input.value = "";
+            return;
+          }
+
+          // Tampilkan preview
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            // Upload file
+            const formData = new FormData();
+            formData.append("foto", file);
+
+            fetch('{{ base_url("/profile/update-foto") }}', {
+              method: "POST",
+              body: formData,
+            })
+              .then((response) => response.json())
+              .then((result) => {
+                console.log("Upload result:", result);
+                if (result.success) {
+                  alert(result.message);
+                  // Reload halaman untuk menampilkan foto baru
+                  setTimeout(() => {
+                    window.location.reload();
+                  }, 500);
+                } else {
+                  alert(result.message);
+                }
+              })
+              .catch((error) => {
+                console.error("Upload error:", error);
+                alert("Terjadi kesalahan saat mengupload foto");
+              });
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      // Password Form Submit
+      document
+        .getElementById("passwordForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const data = {
+            old_password: formData.get("old_password"),
+            new_password: formData.get("new_password"),
+            confirm_password: formData.get("confirm_password"),
+          };
+
+          console.log("Sending password change data");
+
+          fetch('{{ base_url("/profile/change-password") }}', {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          })
+            .then((response) => {
+              console.log("Response status:", response.status);
+              return response.json();
+            })
+            .then((result) => {
+              console.log("Result:", result);
+              if (result.success) {
+                alert(result.message);
+                closePasswordModal();
+                document.getElementById("passwordForm").reset();
+              } else {
+                alert(result.message);
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert(
+                "Terjadi kesalahan saat mengubah password: " + error.message
+              );
+            });
+        });
+    </script>
+  </body>
+</html>

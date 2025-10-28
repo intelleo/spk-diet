@@ -1,0 +1,1458 @@
+ERROR - 2025-10-26 07:11:01 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'spk_diet' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:202
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(202): mysqli->real_connect('localhost', 'root', '', 'spk_diet', 3307, '', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(1525): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(1545): CodeIgniter\Database\BaseConnection->listTables()
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(768): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(162): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'spk_diet' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:246
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(1525): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(1545): CodeIgniter\Database\BaseConnection->listTables()
+#4 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(768): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(162): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#7 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#8 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#9 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#10 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#11 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#12 {main}
+ERROR - 2025-10-26 07:11:53 --> mysqli_sql_exception: Invalid default value for 'created_at' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `u...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `u...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `u...')
+#3 C:\laragon\www\spk-diet\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `u...')
+#4 C:\laragon\www\spk-diet\app\Database\Migrations\2025-10-26-063436_UsersMigrate.php(48): CodeIgniter\Database\Forge->createTable('users')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(876): App\Database\Migrations\UsersMigrate->up()
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-26 07:12:27 --> mysqli_sql_exception: Invalid default value for 'created_at' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `u...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `u...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `u...')
+#3 C:\laragon\www\spk-diet\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `u...')
+#4 C:\laragon\www\spk-diet\app\Database\Migrations\2025-10-26-063436_UsersMigrate.php(48): CodeIgniter\Database\Forge->createTable('users')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(876): App\Database\Migrations\UsersMigrate->up()
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-26 07:14:16 --> mysqli_sql_exception: Invalid default value for 'created_at' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `u...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `u...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `u...')
+#3 C:\laragon\www\spk-diet\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `u...')
+#4 C:\laragon\www\spk-diet\app\Database\Migrations\2025-10-26-063436_UsersMigrate.php(49): CodeIgniter\Database\Forge->createTable('users')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(876): App\Database\Migrations\UsersMigrate->up()
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-26 07:14:38 --> mysqli_sql_exception: Invalid default value for 'created_at' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `u...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `u...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `u...')
+#3 C:\laragon\www\spk-diet\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `u...')
+#4 C:\laragon\www\spk-diet\app\Database\Migrations\2025-10-26-063436_UsersMigrate.php(49): CodeIgniter\Database\Forge->createTable('users')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(876): App\Database\Migrations\UsersMigrate->up()
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+ERROR - 2025-10-26 11:09:27 --> mysqli_sql_exception: Invalid default value for 'created_at' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('CREATE TABLE `u...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('CREATE TABLE `u...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `u...')
+#3 C:\laragon\www\spk-diet\system\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `u...')
+#4 C:\laragon\www\spk-diet\app\Database\Migrations\2025-10-26-063436_UsersMigrate.php(48): CodeIgniter\Database\Forge->createTable('users')
+#5 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(876): App\Database\Migrations\UsersMigrate->up()
+#6 C:\laragon\www\spk-diet\system\Database\MigrationRunner.php(182): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+#7 C:\laragon\www\spk-diet\system\Commands\Database\Migrate.php(85): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\spk-diet\system\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run(Array)
+#9 C:\laragon\www\spk-diet\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#10 C:\laragon\www\spk-diet\system\Boot.php(388): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\spk-diet\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\spk-diet\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2025-10-26 11:18:28 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 11:19:13 --> Twig\Error\LoaderError: Unable to find template "profile.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/profile]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('profile.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('profile.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('profile.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('profile.twig')
+ 5 APPPATH\Controllers\DashboardController.php(53): Twig\Environment->render('profile.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->profile()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 11:19:16 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 11:28:26 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 11:28:28 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:28:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:28:42 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:28:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 11:29:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:15 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:29:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:15 --> Twig\Error\LoaderError: Unable to find template "recommendations.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/recommendations]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('recommendations.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('recommendations.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('recommendations.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('recommendations.twig')
+ 5 APPPATH\Controllers\DashboardController.php(122): Twig\Environment->render('recommendations.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->recommendations()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:29:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:19 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:29:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:19 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(99): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:29:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:31 --> Twig\Error\LoaderError: Unable to find template "profile.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/profile]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('profile.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('profile.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('profile.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('profile.twig')
+ 5 APPPATH\Controllers\DashboardController.php(53): Twig\Environment->render('profile.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->profile()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:29:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:29:34 --> Twig\Error\LoaderError: Unable to find template "health-input.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-input]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-input.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-input.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-input.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-input.twig')
+ 5 APPPATH\Controllers\DashboardController.php(76): Twig\Environment->render('health-input.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 11:32:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 11:34:52 --> TypeError: CodeIgniter\CLI\InputOutput::input(): Return value must be of type string, bool returned
+[Method: CLI, Route: db:table]
+in SYSTEMPATH\CLI\InputOutput.php on line 46.
+ 1 SYSTEMPATH\CLI\CLI.php(260): CodeIgniter\CLI\InputOutput->input()
+ 2 SYSTEMPATH\CLI\CLI.php(298): CodeIgniter\CLI\CLI::prompt('
+Which table do you want to see?', [...], [...])
+ 3 SYSTEMPATH\Commands\Database\ShowTableInfo.php(148): CodeIgniter\CLI\CLI::promptByKey([], [...], 'required')
+ 4 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Database\ShowTableInfo->run([])
+ 5 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('db:table', [])
+ 6 SYSTEMPATH\Boot.php(388): CodeIgniter\CLI\Console->run()
+ 7 SYSTEMPATH\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 8 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+DEBUG - 2025-10-26 11:35:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:00:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:00:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:00:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:00:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:00:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:07:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:07:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:07:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:07:56 --> mysqli_sql_exception: Unknown column 'updated_at' in 'field list' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(46): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:07:56 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:07:56 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:56\', \'2025-10-26 16:07:56\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:56\', \'2025-10-26 16:07:56\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:07:56 --> [Caused by] mysqli_sql_exception: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:56\', \'2025-10-26 16:07:56\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:56\', \'2025-10-26 16:07:56\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:56\', \'2025-10-26 16:07:56\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:07:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:07:59 --> mysqli_sql_exception: Unknown column 'updated_at' in 'field list' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(46): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:07:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:07:59 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:59\', \'2025-10-26 16:07:59\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:59\', \'2025-10-26 16:07:59\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:07:59 --> [Caused by] mysqli_sql_exception: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:59\', \'2025-10-26 16:07:59\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:59\', \'2025-10-26 16:07:59\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:07:59\', \'2025-10-26 16:07:59\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:08:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:08:03 --> mysqli_sql_exception: Unknown column 'updated_at' in 'field list' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(46): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:08:03 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:08:03 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:03\', \'2025-10-26 16:08:03\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:03\', \'2025-10-26 16:08:03\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:08:03 --> [Caused by] mysqli_sql_exception: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:03\', \'2025-10-26 16:08:03\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:03\', \'2025-10-26 16:08:03\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:03\', \'2025-10-26 16:08:03\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:08:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:08:08 --> mysqli_sql_exception: Unknown column 'updated_at' in 'field list' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(46): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:08:08 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:08:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:08\', \'2025-10-26 16:08:08\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:08\', \'2025-10-26 16:08:08\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:08:08 --> [Caused by] mysqli_sql_exception: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:08\', \'2025-10-26 16:08:08\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:08\', \'2025-10-26 16:08:08\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'45\', \'76\', \'77\', \'2025-10-26 16:08:08\', \'2025-10-26 16:08:08\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(46): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:09:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:09:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:09:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:22:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:22:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:22:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:23:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:23:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:23:10 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(138): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:23:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:23:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:24:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:24:23 --> mysqli_sql_exception: Unknown column 'updated_at' in 'field list' in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(51): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:24:23 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:24:23 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:24:23\', \'2025-10-26 16:24:23\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:24:23\', \'2025-10-26 16:24:23\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:24:23 --> [Caused by] mysqli_sql_exception: Unknown column 'updated_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:24:23\', \'2025-10-26 16:24:23\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:24:23\', \'2025-10-26 16:24:23\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:24:23\', \'2025-10-26 16:24:23\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, `updated_at`) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:26:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:26:28 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:28',' at line 1 in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(51): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:26:28 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:28',' at line 1
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:28 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:28',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:28\', \'2025-10-26 16:26:28\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:28\', \'2025-10-26 16:26:28\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:28 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:28',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:28\', \'2025-10-26 16:26:28\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:28\', \'2025-10-26 16:26:28\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:28\', \'2025-10-26 16:26:28\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:26:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:26:35 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:35',' at line 1 in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(51): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:26:35 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:35',' at line 1
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:35 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:35',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:35\', \'2025-10-26 16:26:35\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:35\', \'2025-10-26 16:26:35\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:35 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '59', '165', '78', '120', '80', '2025-10-26 16:26:35',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:35\', \'2025-10-26 16:26:35\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:35\', \'2025-10-26 16:26:35\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'59\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:35\', \'2025-10-26 16:26:35\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:26:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:26:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:26:56 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:26:56',' at line 1 in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(51): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:26:56 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:26:56',' at line 1
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:56 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:26:56',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:56\', \'2025-10-26 16:26:56\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:56\', \'2025-10-26 16:26:56\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:26:56 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:26:56',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:56\', \'2025-10-26 16:26:56\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:56\', \'2025-10-26 16:26:56\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:26:56\', \'2025-10-26 16:26:56\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(51): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:28:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:28:10 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:28:10',' at line 1 in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(47): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:28:10 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:28:10',' at line 1
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:28:10 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:28:10',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:28:10\', \'2025-10-26 16:28:10\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:28:10\', \'2025-10-26 16:28:10\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:28:10 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '65', '165', '78', '120', '80', '2025-10-26 16:28:10',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:28:10\', \'2025-10-26 16:28:10\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:28:10\', \'2025-10-26 16:28:10\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'65\', \'165\', \'78\', \'120\', \'80\', \'2025-10-26 16:28:10\', \'2025-10-26 16:28:10\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:28:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:28:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-26 16:28:36 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '49', '165', '89', '120', '80', '2025-10-26 16:28:36',' at line 1 in C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\spk-diet\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `he...', 0)
+#1 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `he...')
+#2 C:\laragon\www\spk-diet\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `he...')
+#3 C:\laragon\www\spk-diet\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `he...', Array, false)
+#4 C:\laragon\www\spk-diet\system\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#5 C:\laragon\www\spk-diet\system\BaseModel.php(838): CodeIgniter\Model->doInsert(Array)
+#6 C:\laragon\www\spk-diet\system\Model.php(797): CodeIgniter\BaseModel->insert(Array, true)
+#7 C:\laragon\www\spk-diet\app\Services\HealthInputService.php(47): CodeIgniter\Model->insert(Array)
+#8 C:\laragon\www\spk-diet\app\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData(Array)
+#9 C:\laragon\www\spk-diet\system\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+#10 C:\laragon\www\spk-diet\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#11 C:\laragon\www\spk-diet\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 C:\laragon\www\spk-diet\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#13 C:\laragon\www\spk-diet\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 C:\laragon\www\spk-diet\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 C:\laragon\www\spk-diet\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#16 {main}
+CRITICAL - 2025-10-26 16:28:36 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '49', '165', '89', '120', '80', '2025-10-26 16:28:36',' at line 1
+[Method: POST, Route: dashboard/save-health-data]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 2 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:28:36 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '49', '165', '89', '120', '80', '2025-10-26 16:28:36',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'89\', \'120\', \'80\', \'2025-10-26 16:28:36\', \'2025-10-26 16:28:36\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'89\', \'120\', \'80\', \'2025-10-26 16:28:36\', \'2025-10-26 16:28:36\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 4 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 8 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+CRITICAL - 2025-10-26 16:28:36 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') VALUES ('1', '23', 'L', '49', '165', '89', '120', '80', '2025-10-26 16:28:36',' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'89\', \'120\', \'80\', \'2025-10-26 16:28:36\', \'2025-10-26 16:28:36\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'89\', \'120\', \'80\', \'2025-10-26 16:28:36\', \'2025-10-26 16:28:36\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (\'1\', \'23\', \'L\', \'49\', \'165\', \'89\', \'120\', \'80\', \'2025-10-26 16:28:36\', \'2025-10-26 16:28:36\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `health_inputs` (`id_user`, `usia`, `jenis_kelamin`, `berat_badan`, `tinggi_badan`, `kadar_gula_darah`, `td_sistolik`, `td_diastolik`, `tanggal_input`, ) VALUES (:id_user:, :usia:, :jenis_kelamin:, :berat_badan:, :tinggi_badan:, :kadar_gula_darah:, :td_sistolik:, :td_diastolik:, :tanggal_input:, ::)', [...], false)
+ 5 SYSTEMPATH\Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 8 APPPATH\Services\HealthInputService.php(47): CodeIgniter\Model->insert([...])
+ 9 APPPATH\Controllers\DashboardController.php(117): App\Services\HealthInputService->saveHealthData([...])
+10 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->saveHealthData()
+11 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+12 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:31:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:31:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:31:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:31:53 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(138): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:31:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:31:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:33:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:34:14 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(138): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:34:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:34:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:34:37 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(138): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:34:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:34:40 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(138): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:38:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:39:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:43:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:44:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:44:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:44:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:44:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:48:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:48:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:48:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:48:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:55:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 16:55:06 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(150): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 16:55:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:55:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:58:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 16:58:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:00:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:02:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:04:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:05:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:05:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:05:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:08:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:09:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:09:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:10:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:10:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:10:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:10:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:10:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:17:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:22:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:22:43 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard]
+in APPPATH\Controllers\DashboardController.php on line 33.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:22:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:22:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:22:50 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard]
+in APPPATH\Controllers\DashboardController.php on line 33.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:22:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:22:54 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard/health-history]
+in APPPATH\Controllers\DashboardController.php on line 165.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:23:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:23:00 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard/health-input]
+in APPPATH\Controllers\DashboardController.php on line 90.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:23:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:23:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:23:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:23:09 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard/health-history]
+in APPPATH\Controllers\DashboardController.php on line 165.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:23:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:23:24 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard]
+in APPPATH\Controllers\DashboardController.php on line 33.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:23:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:23:37 --> Error: Call to undefined method App\Services\HealthInputService::getLatestHealthDataByUserId()
+[Method: GET, Route: dashboard/health-input]
+in APPPATH\Controllers\DashboardController.php on line 90.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthInput()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:33:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:33:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:33:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:33:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:33:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 17:34:03 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(150): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 17:34:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:34:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 17:38:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:30:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:31:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:35:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:35:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:35:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:36:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:36:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:36:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 23:36:18 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(152): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 23:36:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 23:36:36 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(152): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 23:36:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:36:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:36:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:37:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:39:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:39:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:39:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:39:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:40:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:41:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:41:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:41:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-26 23:41:31 --> Twig\Error\LoaderError: Unable to find template "health-history.twig" (looked into: C:\laragon\www\spk-diet\app\Views).
+[Method: GET, Route: dashboard/health-history]
+in VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php on line 234.
+ 1 VENDORPATH\twig\twig\src\Loader\FilesystemLoader.php(138): Twig\Loader\FilesystemLoader->findTemplate('health-history.twig')
+ 2 VENDORPATH\twig\twig\src\Environment.php(317): Twig\Loader\FilesystemLoader->getCacheKey('health-history.twig')
+ 3 VENDORPATH\twig\twig\src\Environment.php(370): Twig\Environment->getTemplateClass('health-history.twig')
+ 4 VENDORPATH\twig\twig\src\Environment.php(333): Twig\Environment->load('health-history.twig')
+ 5 APPPATH\Controllers\DashboardController.php(152): Twig\Environment->render('health-history.twig', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->healthHistory()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\spk-diet\\public\\index.php')
+DEBUG - 2025-10-26 23:41:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:42:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:42:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:42:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:43:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:44:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:44:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:44:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:44:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:45:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:46:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:48:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:49:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:50:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:51:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:55:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:56:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:56:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:56:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:56:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-26 23:56:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

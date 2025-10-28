@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ base_url('css/output.css') }}" />
+    <link rel="stylesheet" href="{{ base_url('fonts/remixicon.css') }}" />
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #225a4d 0%, #56a556 100%);
+      }
+      /* .hero-bg {
+        background-image: url("{{ base_url('img/home.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      } */
+    </style>
+  </head>
+  <body class="container mx-autobg-white px-[3rem]">
+    <div class="min-h-screen">
+      <div class="">
+        <header class="pt-6">
+          <div class="header flex justify-between items-center">
+            <img
+              src="{{ base_url('img/logo-murni.png') }}"
+              alt="SPK Diet"
+              class="h-16"
+            />
+            <a
+              href="{{ base_url('/auth') }}"
+              class="gradient-bg text-white text-lg px-6 py-3 rounded-full hover:shadow-lg transition-all duration-300"
+              >Mulai Sekarang</a
+            >
+          </div>
+        </header>
+
+        {# Hero Section #}
+        <div
+          class="hero flex flex-col lg:flex-row justify-between mt-16 gap-12"
+        >
+          <div class="hero-content flex-1 text-gray-900">
+            <h1 class="text-5xl lg:text-8xl font-medium leading-tight mb-6">
+              We Take <br />Care About <br />Your Health
+            </h1>
+            <p class="text-xl leading-relaxed text-gray-900 mb-8 max-w-2xl">
+              {{ description }}
+            </p>
+            <div class="cta flex flex-col sm:flex-row gap-4">
+              <a
+                href="{{ base_url('/auth') }}"
+                class="gradient-bg text-white text-lg px-8 py-4 rounded-full hover:shadow-xl transition-all duration-300 text-center"
+                >Mulai Sekarang</a
+              >
+              <a
+                href="#features"
+                class="border-2 border-green-700 text-gray-900 text-lg px-8 py-4 rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300 text-center"
+                >Pelajari Lebih Lanjut</a
+              >
+            </div>
+          </div>
+          <div class="hero-image flex-1">
+            <img
+              src="{{ base_url('img/jumbotron.jpg') }}"
+              alt="SPK Diet"
+              class="rounded-2xl shadow-2xl w-full"
+            />
+          </div>
+        </div>
+        {# Features Section #}
+        <div id="features" class="features py-20">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+              Fitur Unggulan
+            </h2>
+            <p class="text-xl text-gray-900 max-w-3xl mx-auto">
+              SPK Diet dilengkapi dengan fitur-fitur canggih untuk membantu Anda
+              mencapai kesehatan optimal
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for feature in features %}
+            <div
+              class="bg-green-700/10 backdrop-blur-sm rounded-2xl p-8 text-center hover:bg-green-700/20 transition-all duration-300"
+            >
+              <div
+                class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i class="{{ feature.icon }} text-2xl text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                {{ feature.title }}
+              </h3>
+              <p class="text-gray-900 leading-relaxed">
+                {{ feature.description }}
+              </p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        {# About Section #}
+        <div class="about py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <img
+                src="{{ base_url('img/about.png') }}"
+                alt="Tentang SPK Diet"
+                class="rounded-2xl shadow-2xl w-full"
+              />
+            </div>
+            <div class="text-gray-900">
+              <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                Tentang SPK Diet
+              </h2>
+              <p class="text-lg leading-relaxed text-gray-900 mb-6">
+                SPK Diet merupakan Sistem Pendukung Keputusan (SPK) yang
+                dikembangkan untuk membantu pengguna dalam menentukan pola diet
+                yang sesuai dengan kondisi tubuh masing-masing. Sistem ini
+                dirancang sebagai media bantu dalam proses pengambilan keputusan
+                terkait diet, dengan mempertimbangkan berbagai faktor seperti
+                usia, berat badan, tinggi badan, dan tingkat aktivitas fisik.
+              </p>
+              <p class="text-lg leading-relaxed text-gray-900">
+                Melalui penerapan metode pengambilan keputusan berbasis data,
+                SPK Diet diharapkan dapat memberikan hasil rekomendasi yang
+                lebih objektif, akurat, dan efisien, dibandingkan dengan
+                penentuan pola diet secara manual.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {# CTA Section #}
+        <div class="cta-section py-20 text-center">
+          <div
+            class="bg-white/10 backdrop-blur-sm rounded-3xl p-12 max-w-4xl mx-auto"
+          >
+            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+              Siap Memulai Perjalanan Sehat Anda?
+            </h2>
+            <p class="text-xl text-gray-900 mb-8">
+              Bergabunglah dengan ribuan pengguna yang telah merasakan manfaat
+              SPK Diet
+            </p>
+            <a
+              href="{{ base_url('/auth') }}"
+              class="gradient-bg text-white text-xl px-12 py-4 rounded-full hover:shadow-2xl transition-all duration-300 inline-block"
+              >Daftar Sekarang</a
+            >
+          </div>
+        </div>
+
+        {# Footer #}
+        <footer class="py-12 text-center text-gray-900">
+          <div class="border-t border-gray-900/20 pt-8">
+            <img
+              src="{{ base_url('img/logo-murni.png') }}"
+              alt="SPK Diet"
+              class="h-12 mx-auto mb-4"
+            />
+            <p class="text-gray-900">© 2025 SPK Diet. All rights reserved.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

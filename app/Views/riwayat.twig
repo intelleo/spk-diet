@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ base_url('css/output.css') }}" />
+    <link rel="stylesheet" href="{{ base_url('fonts/remixicon.css') }}" />
+    <style>
+      body {
+        background-color: #f8fafc;
+      }
+      .sidebar {
+        background: linear-gradient(135deg, #225a4d 0%, #56a556 100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar-mobile {
+        transform: translateX(-100%);
+      }
+      .sidebar-mobile.open {
+        transform: translateX(0);
+      }
+      .card {
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+      }
+      .overlay.show {
+        display: block;
+      }
+      .hamburger {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          z-index: 50;
+          width: 16rem;
+        }
+        .sidebar-mobile {
+          transform: translateX(-100%);
+        }
+        .sidebar-mobile.open {
+          transform: translateX(0);
+        }
+        .main-content {
+          width: 100%;
+        }
+      }
+      @media (min-width: 769px) {
+        .sidebar-mobile {
+          transform: translateX(0);
+        }
+        .hamburger {
+          display: none;
+        }
+      }
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .stat-card-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .stat-card-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      .stat-card-4 {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="overlay"></div>
+
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <div
+        id="sidebar"
+        class="sidebar w-64 text-white flex flex-col sidebar-mobile"
+      >
+        <!-- Logo -->
+        <div
+          class="p-6 border-b border-white/20 flex items-center justify-between"
+        >
+          <h2 class="text-center text-2xl font-semibold flex-1">Aevum</h2>
+          <!-- Close button for mobile -->
+          <button
+            id="closeSidebarBtn"
+            class="hamburger p-2 rounded-lg hover:bg-white/10 transition-colors"
+          >
+            <i class="ri-close-line text-xl text-white"></i>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="{{ base_url('/dashboard') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-dashboard-3-line mr-3"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/health-input') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-add-circle-line mr-3"></i>
+                Input Data Kesehatan
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="{{ base_url('/recommendations') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-lightbulb-line mr-3"></i>
+                Rekomendasi Diet
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/riwayat') }}"
+                class="flex items-center px-4 py-3 rounded-lg bg-white/20 text-white"
+              >
+                <i class="ri-file-list-3-line mr-3"></i>
+                Riwayat Rekomendasi
+              </a>
+            </li>
+            <li>
+              <a
+                href="{{ base_url('/profile') }}"
+                class="flex items-center px-4 py-3 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors"
+              >
+                <i class="ri-user-3-line mr-3"></i>
+                Profil Saya
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- User Info & Logout -->
+        <div class="p-4 border-t border-white/20">
+          <div class="flex items-center mb-4">
+            <div
+              class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3 overflow-hidden"
+            >
+              {% if current_user.foto %}
+              <img
+                src="{{ base_url(current_user.foto) }}"
+                alt="{{ current_user.nama_lengkap }}"
+                class="w-full h-full object-cover"
+              />
+              {% else %}
+              <i class="ri-user-3-line"></i>
+              {% endif %}
+            </div>
+            <div>
+              <p class="font-medium">{{ current_user.nama_lengkap }}</p>
+              <p class="text-sm text-white/70">@{{ current_user.username }}</p>
+            </div>
+          </div>
+          <a
+            href="{{ base_url('/auth/logout') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-red-500/20 text-white/80 hover:text-white transition-colors"
+          >
+            <i class="ri-logout-box-line mr-3"></i>
+            Logout
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+              <!-- Hamburger Menu -->
+              <button
+                id="hamburgerBtn"
+                class="hamburger p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <i class="ri-menu-line text-2xl text-gray-600"></i>
+              </button>
+
+              <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                  {{ page_title }}
+                </h1>
+                <nav class="flex space-x-2 text-sm text-gray-500 mt-1">
+                  {% for item in breadcrumb %} {% if item.active %}
+                  <span class="text-gray-900 font-medium">{{ item.name }}</span>
+                  {% else %}
+                  <a href="{{ item.url }}" class="hover:text-gray-700">{{
+                    item.name
+                  }}</a>
+                  <span class="text-gray-400">/</span>
+                  {% endif %} {% endfor %}
+                </nav>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <div class="text-right hidden sm:block">
+                <p class="text-sm text-gray-500">Selamat datang,</p>
+                <p class="font-medium text-gray-900">
+                  {{ current_user.nama_lengkap }}
+                </p>
+              </div>
+              <div
+                class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden"
+              >
+                {% if current_user.foto %}
+                <img
+                  src="{{ base_url(current_user.foto) }}"
+                  alt="{{ current_user.nama_lengkap }}"
+                  class="w-full h-full object-cover"
+                />
+                {% else %}
+                <i class="ri-user-3-line text-gray-600"></i>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+          <!-- Stats Cards -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8"
+          >
+            <!-- Total Riwayat -->
+            <div class="stat-card card rounded-2xl p-6 text-white">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-white/80 text-sm">Total Riwayat</p>
+                  <h3 class="text-3xl font-bold">
+                    {{ riwayat_stats.total_riwayat }}
+                  </h3>
+                </div>
+                <div
+                  class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center"
+                >
+                  <i class="ri-file-list-3-line text-2xl"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Riwayat Hari Ini -->
+            <div class="stat-card-2 card rounded-2xl p-6 text-white">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-white/80 text-sm">Hari Ini</p>
+                  <h3 class="text-3xl font-bold">
+                    {{ riwayat_stats.riwayat_hari_ini }}
+                  </h3>
+                </div>
+                <div
+                  class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center"
+                >
+                  <i class="ri-calendar-check-line text-2xl"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Riwayat Minggu Ini -->
+            <div class="stat-card-3 card rounded-2xl p-6 text-white">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-white/80 text-sm">Minggu Ini</p>
+                  <h3 class="text-3xl font-bold">
+                    {{ riwayat_stats.riwayat_minggu_ini }}
+                  </h3>
+                </div>
+                <div
+                  class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center"
+                >
+                  <i class="ri-calendar-week-line text-2xl"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Riwayat Bulan Ini -->
+            <div class="stat-card-4 card rounded-2xl p-6 text-white">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="text-white/80 text-sm">Bulan Ini</p>
+                  <h3 class="text-3xl font-bold">
+                    {{ riwayat_stats.riwayat_bulan_ini }}
+                  </h3>
+                </div>
+                <div
+                  class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center"
+                >
+                  <i class="ri-calendar-month-line text-2xl"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Riwayat Data Table -->
+          <div class="card bg-white rounded-2xl shadow-sm">
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-gray-900">
+                  Data Riwayat Rekomendasi
+                </h2>
+                <div class="flex items-center space-x-2">
+                  <button
+                    class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                  >
+                    <i class="ri-refresh-line mr-2"></i>Refresh
+                  </button>
+                </div>
+              </div>
+
+              {% if riwayat_data|length > 0 %}
+              <!-- Desktop Table -->
+              <div class="hidden md:block overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="border-b border-gray-200">
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        No
+                      </th>
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        Tanggal Cek
+                      </th>
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        Jenis Diet
+                      </th>
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        Target Kalori
+                      </th>
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        Status
+                      </th>
+                      <th
+                        class="text-left py-3 px-4 text-sm font-semibold text-gray-600"
+                      >
+                        Aksi
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for riwayat in riwayat_data %}
+                    <tr
+                      class="border-b border-gray-100 hover:bg-gray-50 transition-colors"
+                    >
+                      <td class="py-4 px-4 text-sm text-gray-700">
+                        {{ loop.index }}
+                      </td>
+                      <td class="py-4 px-4 text-sm text-gray-700">
+                        {{ riwayat.waktu_cek_formatted }}
+                      </td>
+                      <td class="py-4 px-4">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800"
+                        >
+                          {{ riwayat.jenis_diet }}
+                        </span>
+                      </td>
+                      <td class="py-4 px-4 text-sm text-gray-700">
+                        {{ riwayat.target_kalori }} kcal
+                      </td>
+                      <td class="py-4 px-4">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium {% if riwayat.status == 'baru' %}bg-green-100 text-green-800{% else %}bg-blue-100 text-blue-800{% endif %}"
+                        >
+                          {% if riwayat.status == 'baru' %}Baru{% else
+                          %}Selesai{% endif %}
+                        </span>
+                      </td>
+                      <td class="py-4 px-4">
+                        <a
+                          href="{{ base_url('/riwayat/detail/' ~ riwayat.id_riwayat) }}"
+                          class="inline-flex items-center px-3 py-1.5 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-colors"
+                        >
+                          <i class="ri-eye-line mr-1"></i>Detail
+                        </a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mobile Cards -->
+              <div class="md:hidden space-y-4">
+                {% for riwayat in riwayat_data %}
+                <div
+                  class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
+                  <div class="flex items-start justify-between mb-3">
+                    <div>
+                      <p class="text-xs text-gray-500">
+                        {{ riwayat.waktu_cek_formatted }}
+                      </p>
+                      <h3 class="text-lg font-bold text-gray-900 mt-1">
+                        {{ riwayat.jenis_diet }}
+                      </h3>
+                    </div>
+                    <span
+                      class="px-3 py-1 text-xs rounded-full {% if riwayat.status == 'baru' %}bg-green-100 text-green-800{% else %}bg-blue-100 text-blue-800{% endif %}"
+                    >
+                      {% if riwayat.status == 'baru' %}Baru{% else %}Selesai{%
+                      endif %}
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div class="flex items-center">
+                      <i class="ri-fire-line text-blue-500 mr-2"></i>
+                      <span class="text-sm text-gray-600"
+                        >{{ riwayat.target_kalori }} kcal</span
+                      >
+                    </div>
+                    <div class="flex items-center">
+                      <i class="ri-calendar-line text-gray-400 mr-2"></i>
+                      <span class="text-sm text-gray-600">{{
+                        riwayat.tanggal_rekomendasi_formatted
+                      }}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center space-x-2">
+                    <a
+                      href="{{ base_url('/riwayat/detail/' ~ riwayat.id_riwayat) }}"
+                      class="flex-1 text-center py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-colors"
+                    >
+                      <i class="ri-eye-line mr-1"></i>Lihat Detail
+                    </a>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <!-- Empty State -->
+              <div class="text-center py-12">
+                <div
+                  class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <i class="ri-file-list-3-line text-3xl text-gray-400"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  Tidak ada riwayat
+                </h3>
+                <p class="text-gray-500 mb-6">
+                  Belum ada riwayat rekomendasi diet yang tersimpan.
+                </p>
+                <a
+                  href="{{ base_url('/recommendations') }}"
+                  class="inline-flex items-center px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                >
+                  <i class="ri-lightbulb-line mr-2"></i>Lihat Rekomendasi
+                </a>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Mobile sidebar toggle
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const sidebar = document.getElementById("sidebar");
+      const mobileOverlay = document.getElementById("mobileOverlay");
+
+      function openSidebar() {
+        sidebar.classList.add("open");
+        mobileOverlay.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        mobileOverlay.classList.remove("show");
+      }
+
+      hamburgerBtn.addEventListener("click", openSidebar);
+      closeSidebarBtn.addEventListener("click", closeSidebar);
+      mobileOverlay.addEventListener("click", closeSidebar);
+    </script>
+  </body>
+</html>

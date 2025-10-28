@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ base_url('css/output.css') }}" />
+    <link rel="stylesheet" href="{{ base_url('fonts/remixicon.css') }}" />
+    <style>
+      body {
+        background-image: url("{{ base_url }}/img/bg-body.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-color: black;
+      }
+      .container {
+        backdrop-filter: blur(6px);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .transition-form {
+        transition: all 0.4s ease-in-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container flex justify-center items-center h-screen">
+      <!-- FORM LOGIN -->
+      <form
+        id="loginForm"
+        action="{{ base_url('auth/login') }}"
+        method="post"
+        class="transition-form w-[400px] border border-green-100 rounded px-4 py-6 bg-white max-lg:py-12"
+      >
+        <img
+          src="{{ base_url('img/logo-murni.png') }}"
+          alt="logo aevum"
+          class="w-[5rem] block mx-auto mb-4"
+        />
+        <h2 class="text-center text-xl font-semibold mb-6 text-[#225A4D]">
+          Login
+        </h2>
+
+        <!-- Error Message -->
+        <div
+          id="loginError"
+          class="hidden mx-8 mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
+        >
+          <span id="loginErrorMessage"></span>
+        </div>
+
+        <!-- Success Message -->
+        <div
+          id="loginSuccess"
+          class="hidden mx-8 mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded"
+        >
+          <span id="loginSuccessMessage"></span>
+        </div>
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-user-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="text"
+            name="username"
+            placeholder="Username"
+            required
+          />
+        </div>
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-lock-2-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+        <button
+          class="mt-8 p-2 w-[83%] mx-auto bg-[#56A556] text-white block rounded cursor-pointer hover:bg-[#225A4D]"
+        >
+          Login
+        </button>
+        <p class="mt-4 text-sm text-center text-gray-600">
+          Belum punya akun?
+          <span
+            class="text-[#225a4da9] cursor-pointer underline"
+            id="toRegister"
+            >Daftar</span
+          >
+        </p>
+      </form>
+
+      <!-- FORM REGISTER -->
+      <form
+        id="registerForm"
+        action="{{ base_url('auth/register') }}"
+        method="post"
+        class="transition-form w-[400px] border border-green-100 rounded px-4 py-6 bg-white hidden max-lg:py-8"
+      >
+        <img
+          src="{{ base_url('img/logo-murni.png') }}"
+          alt="logo aevum"
+          class="w-[5rem] block mx-auto mb-4"
+        />
+        <h2 class="text-center text-xl font-semibold mb-6 text-[#225A4D]">
+          Daftar
+        </h2>
+
+        <!-- Error Message -->
+        <div
+          id="registerError"
+          class="hidden mx-8 mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
+        >
+          <span id="registerErrorMessage"></span>
+        </div>
+
+        <!-- Success Message -->
+        <div
+          id="registerSuccess"
+          class="hidden mx-8 mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded"
+        >
+          <span id="registerSuccessMessage"></span>
+        </div>
+
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-user-add-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="text"
+            name="nama_lengkap"
+            placeholder="Nama Lengkap"
+            required
+          />
+        </div>
+
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-user-3-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="text"
+            name="username"
+            placeholder="Username"
+            required
+          />
+        </div>
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-lock-2-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+        {#
+        <div
+          class="input mx-8 mb-4 h-[44px] flex items-center gap-2 border-b border-gray-200"
+        >
+          <i class="ri-image-fill text-gray-400"></i>
+          <input
+            class="border-0 outline-0 block h-full w-full"
+            type="url"
+            name="foto"
+            placeholder="URL Foto (Opsional)"
+          />
+        </div>
+        #}
+
+        <button
+          class="mt-8 p-2 w-[83%] mx-auto bg-[#56A556] text-white block rounded cursor-pointer hover:bg-[#225A4D]"
+        >
+          Daftar
+        </button>
+        <p class="mt-4 text-sm text-center text-gray-600">
+          Sudah punya akun?
+          <span class="text-[#225a4da9] cursor-pointer underline" id="toLogin"
+            >Login</span
+          >
+        </p>
+      </form>
+    </div>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const toRegister = document.getElementById("toRegister");
+      const toLogin = document.getElementById("toLogin");
+
+      // Toggle form
+      toRegister.addEventListener("click", () => {
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        clearMessages();
+      });
+
+      toLogin.addEventListener("click", () => {
+        registerForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+        clearMessages();
+      });
+
+      // Clear messages
+      function clearMessages() {
+        document.getElementById("loginError").classList.add("hidden");
+        document.getElementById("loginSuccess").classList.add("hidden");
+        document.getElementById("registerError").classList.add("hidden");
+        document.getElementById("registerSuccess").classList.add("hidden");
+      }
+
+      // Show error message
+      function showError(formType, message) {
+        const errorDiv = document.getElementById(formType + "Error");
+        const errorMessage = document.getElementById(formType + "ErrorMessage");
+        errorMessage.textContent = message;
+        errorDiv.classList.remove("hidden");
+      }
+
+      // Show success message
+      function showSuccess(formType, message) {
+        const successDiv = document.getElementById(formType + "Success");
+        const successMessage = document.getElementById(
+          formType + "SuccessMessage"
+        );
+        successMessage.textContent = message;
+        successDiv.classList.remove("hidden");
+      }
+
+      // Handle login form submission
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMessages();
+
+        const formData = new FormData(loginForm);
+
+        try {
+          const response = await fetch(loginForm.action, {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showSuccess("login", result.message);
+            setTimeout(() => {
+              window.location.href = result.redirect;
+            }, 1500);
+          } else {
+            showError("login", result.message);
+          }
+        } catch (error) {
+          showError("login", "Terjadi kesalahan saat login");
+        }
+      });
+
+      // Handle register form submission
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMessages();
+
+        const formData = new FormData(registerForm);
+
+        try {
+          const response = await fetch(registerForm.action, {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showSuccess("register", result.message);
+            setTimeout(() => {
+              window.location.href = result.redirect;
+            }, 1500);
+          } else {
+            showError("register", result.message);
+
+            // Show field-specific errors if available
+            if (result.errors) {
+              Object.keys(result.errors).forEach((field) => {
+                const input = registerForm.querySelector(`[name="${field}"]`);
+                if (input) {
+                  input.style.borderColor = "#ef4444";
+                  input.addEventListener("input", () => {
+                    input.style.borderColor = "#e5e7eb";
+                  });
+                }
+              });
+            }
+          }
+        } catch (error) {
+          showError("register", "Terjadi kesalahan saat registrasi");
+        }
+      });
+    </script>
+  </body>
+</html>
